@@ -1,0 +1,180 @@
+/* ==========================================================================
+   BLOK 1: TATA LETAK & LATAR AWAL HALAMAN PEMBUKA (#opening-page)
+   ========================================================================== */
+#opening-page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #f1dfbd;
+  padding: 24px;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse 320px 240px at 50% 58%,
+      rgba(215, 169, 77, 0.22) 0%,
+      rgba(165, 105, 48, 0.15) 32%,
+      rgba(105, 60, 28, 0.06) 65%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse at 50% 35%,
+      #603817 0%,
+      #2b150b 55%,
+      #100805 100%
+    );
+}
+
+/* ==========================================================================
+   BLOK 2: TIRAI HITAM TRANSISI (#opening-page::after)
+   ========================================================================== */
+#opening-page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #050505;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+}
+
+#opening-page.is-opening::after,
+#opening-page.is-transition-end::after {
+  opacity: 1;
+  transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1) 0s;
+}
+
+#opening-page.is-opening.is-revealing-title::after,
+#opening-page.is-transition-end.is-revealing-title::after,
+#opening-page.is-revealing-title::after,
+#opening-page.is-bg-restored::after {
+  opacity: 0;
+  transition: opacity 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+}
+
+/* ==========================================================================
+   BLOK 3: CAHAYA LATAR AWAL (.opening-highlight)
+   ========================================================================== */
+.opening-highlight {
+  position: absolute;
+  width: 340px;
+  height: 280px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(222, 177, 99, 0.13) 0%,
+    rgba(190, 132, 62, 0.07) 38%,
+    transparent 72%
+  );
+
+  opacity: 0;
+  animation: highlightReveal 2.2s ease-out 0.9s forwards;
+  transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.55s;
+}
+
+#opening-page.is-opening .opening-highlight,
+#opening-page.is-transition-end .opening-highlight,
+.opening-highlight.is-video-active {
+  animation: none;
+  opacity: 0;
+  transition: opacity 0.4s ease 0s;
+}
+
+#opening-page.is-opening.is-revealing-title .opening-highlight,
+#opening-page.is-transition-end.is-revealing-title .opening-highlight,
+#opening-page.is-revealing-title .opening-highlight,
+#opening-page.is-bg-restored .opening-highlight {
+  opacity: 0.65;
+  background: radial-gradient(
+    ellipse,
+    rgba(222, 177, 99, 0.13) 0%,
+    rgba(190, 132, 62, 0.07) 38%,
+    transparent 72%
+  );
+  transition: opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.5s;
+}
+
+/* ==========================================================================
+   BLOK 4: ANIMASI KEMUNCULAN CAHAYA AWAL (@keyframes highlightReveal)
+   ========================================================================== */
+@keyframes highlightReveal {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.88);
+  }
+  45% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0.65;
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+}
+
+/* ==========================================================================
+   BLOK 5: JUDUL UTAMA (OPSI HIBRIDA): FADE-UP SETELAH PORTAL MEREDA
+   ========================================================================== */
+.invitation-title {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.35s,
+    visibility 0.75s ease 0.35s;
+}
+
+.invitation-title.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Melegakan ruang kiri-kanan khusus tampilan ponsel tanpa mengubah PC */
+@media (max-width: 600px) {
+  #opening-page {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .opening-text {
+    padding-left: 16px;
+    padding-right: 16px;
+    max-width: 100%;
+  }
+
+  .invitation-title {
+    padding-left: 24px;
+    padding-right: 24px;
+    max-width: 100%;
+  }
+
+  .invitation-institution {
+    letter-spacing: 0.14em;
+    font-size: clamp(0.72rem, 3.2vw, 0.88rem);
+  }
+
+  .invitation-main-title {
+    font-size: clamp(1.5rem, 6.6vw, 2.15rem);
+    line-height: 1.25;
+  }
+
+  .invitation-theme {
+    font-size: clamp(0.88rem, 3.8vw, 1.05rem);
+    line-height: 1.55;
+  }
+}

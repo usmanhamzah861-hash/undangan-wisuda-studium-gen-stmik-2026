@@ -1,0 +1,188 @@
+/* ==========================================================================
+   KESEIMBANGAN PUSAT PEMBUKA & JUDUL UTAMA DI PONSEL (SEJALAN DENGAN VIDEO)
+   ========================================================================== */
+@media (max-width: 900px) {
+  #opening-page {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: clip;
+  }
+
+  .logo-opening {
+    left: 50% !important;
+    right: auto !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+  }
+
+  .opening-text {
+    transform: translateY(-118px);
+  }
+}
+
+@media (max-width: 600px) {
+  .logo-opening {
+    left: 50% !important;
+    right: auto !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+  }
+
+  .opening-text {
+    transform: translateY(-118px);
+  }
+
+  .invitation-title.is-visible {
+    justify-content: center;
+    padding-bottom: 48px;
+  }
+
+  .invitation-institution {
+    margin-bottom: 18px;
+  }
+
+  .invitation-theme {
+    margin-top: 20px;
+  }
+
+  .scroll-cue {
+    margin-top: 40px;
+  }
+}
+
+/* ==========================================================================
+   PENYESUAIAN TAMPILAN PONSEL — ISI UNDANGAN & RASI CAHAYA
+   ========================================================================== */
+@media (max-width: 900px) {
+  #isi-undangan.invitation-body {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: clip;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  #isi-undangan .techno-lines {
+    z-index: 2;
+  }
+
+  #isi-undangan .invitation-container {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 20px;
+    padding-right: 20px;
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  #isi-undangan .content-block {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 4px;
+    padding-right: 4px;
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  #isi-undangan .lead-text {
+    max-width: 30ch;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+
+  #isi-undangan .t-line {
+    width: 1px;
+    opacity: 0.75;
+    background: linear-gradient(
+      to bottom,
+      rgba(230, 198, 136, 0.42) 0%,
+      rgba(230, 198, 136, 0.18) 50%,
+      rgba(230, 198, 136, 0.42) 100%
+    );
+  }
+
+  #isi-undangan .t-line-left {
+    left: 12px;
+  }
+
+  #isi-undangan .t-line-right {
+    right: 12px;
+  }
+
+  #isi-undangan .t-node {
+    width: 6px;
+    height: 6px;
+    border: none;
+    background: radial-gradient(
+      circle,
+      rgba(255, 245, 218, 0.92) 0%,
+      rgba(230, 198, 136, 0.48) 48%,
+      rgba(230, 198, 136, 0) 100%
+    );
+    box-shadow:
+      0 0 6px rgba(248, 223, 170, 0.45),
+      0 0 14px rgba(215, 169, 77, 0.22);
+  }
+
+  #isi-undangan .t-node-top {
+    left: 9.5px;
+  }
+
+  #isi-undangan .t-node-mid {
+    right: 9.5px;
+  }
+
+  #isi-undangan .t-beam {
+    left: -1px;
+    width: 2.5px;
+    height: 90px;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      rgba(248, 223, 170, 0.85),
+      transparent
+    );
+    box-shadow: 0 0 10px rgba(230, 198, 136, 0.55);
+  }
+}
+
+@media (max-width: 600px) {
+  #isi-undangan.invitation-body {
+    padding: 52px 24px 72px;
+  }
+
+  #isi-undangan .invitation-container {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  #isi-undangan .content-block {
+    padding: 26px 4px;
+  }
+
+  #isi-undangan .bismillah {
+    margin-bottom: 14px;
+    font-size: 1.12rem;
+    line-height: 1.65;
+  }
+
+  #isi-undangan .salam-pembuka {
+    margin-bottom: 10px;
+    font-size: 0.82rem;
+    letter-spacing: 0.02em;
+  }
+
+  #isi-undangan .lead-text {
+    max-width: 29ch;
+    font-size: 0.8rem;
+    line-height: 1.65;
+  }
+}

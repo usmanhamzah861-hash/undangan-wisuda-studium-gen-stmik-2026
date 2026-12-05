@@ -1,0 +1,125 @@
+/* ==========================================================================
+   BLOK 1: WADAH VIDEO PORTAL UKURAN SEDANG-PADAT (.portal-mask)
+   ========================================================================== */
+.portal-mask {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: min(64vw, 340px);
+  aspect-ratio: 16 / 9;
+
+  border-radius: 22px;
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(ellipse 92% 88% at 50% 50%, #000 74%, transparent 100%);
+  mask-image: radial-gradient(ellipse 92% 88% at 50% 50%, #000 74%, transparent 100%);
+
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(0.94);
+  transition:
+    transform 2.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 1.1s ease,
+    border-radius 1.1s ease;
+
+  z-index: 2;
+  pointer-events: none;
+}
+
+.portal-mask.is-active {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.0);
+}
+
+/* Lapisan cadangan pendaran di dalam wadah portal bila video tertahan */
+.portal-mask.is-active,
+.portal-mask.is-focus {
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(215, 169, 77, 0.24) 0%,
+    rgba(165, 105, 48, 0.12) 48%,
+    transparent 78%
+  );
+}
+
+/* ==========================================================================
+   BLOK 2: VIDEO PORTAL PEMBUKA (.opening-portal)
+   ========================================================================== */
+.opening-portal {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  mix-blend-mode: normal;
+  filter: brightness(0.84) contrast(1.02) saturate(1.06);
+
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.65s ease 0.12s,
+    filter 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.opening-portal.is-visible {
+  opacity: 1;
+}
+
+.opening-portal.is-finished {
+  opacity: 0.96;
+}
+
+.portal-mask.is-focus .opening-portal {
+  filter: brightness(0.8) contrast(1.03) saturate(1.08);
+}
+
+.portal-mask.is-revealing-title .opening-portal,
+#opening-page.is-revealing-title .opening-portal {
+  opacity: 0;
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0s;
+}
+
+/* ==========================================================================
+   BLOK 3: PENYELARASAN LATAR HALAMAN SAAT TRANSISI (#opening-page)
+   ========================================================================== */
+#opening-page {
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.9s ease, filter 0.9s ease;
+}
+
+#opening-page.is-opening,
+#opening-page.is-transition-end {
+  background-color: #050505;
+}
+
+/* ==========================================================================
+   BLOK 4: FASE FOKUS AKHIR WADAH VIDEO (.portal-mask.is-focus)
+   ========================================================================== */
+.portal-mask.is-focus {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.16);
+  transition:
+    transform 2.6s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 1.2s ease,
+    border-radius 1.2s ease;
+}
+
+/* ==========================================================================
+   BLOK 5: OUTRO MEMENDAR MENGEMBANG & FADE-OUT (.portal-mask.is-revealing-title)
+   Mengembang keluar (scale 1.42) sambil memudar halus agar tidak terasa
+   menciut maupun terburu-buru.
+   ========================================================================== */
+.portal-mask.is-revealing-title,
+#opening-page.is-revealing-title .portal-mask {
+  opacity: 0;
+  border-radius: 36px;
+  transform: translate(-50%, -50%) scale(1.42);
+  pointer-events: none;
+  transition:
+    transform 1.85s cubic-bezier(0.16, 1, 0.3, 1) 0s,
+    opacity 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.15s,
+    border-radius 1.4s ease 0s;
+}

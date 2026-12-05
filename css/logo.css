@@ -1,0 +1,157 @@
+/* ==========================================================================
+   BLOK 1: KUNCI POSISI TENGAH .logo-opening (DIPERKProporsionalkan)
+   ========================================================================== */
+.logo-opening {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100px;
+  height: 100px;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 3;
+}
+
+#opening-logo {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  outline: none;
+  background: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  animation: logoReveal 1.2s ease-out both;
+  animation-delay: 0.9s;
+}
+
+/* ==========================================================================
+   BLOK 2: LAPISAN GAMBAR LOGO FLAT & EMBOSS (CROSS-FADE MENYATU)
+   ========================================================================== */
+#opening-logo img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transform-origin: center center;
+  transition:
+    opacity 1.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.9s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#opening-logo img:not(#opening-logo-emboss) {
+  z-index: 1;
+  opacity: 1;
+  transform: scale(1);
+  filter: brightness(1);
+}
+
+#opening-logo img#opening-logo-emboss {
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1);
+  filter: brightness(1.02);
+}
+
+/* ==========================================================================
+   BLOK 3: INTERAKSI HOVER, ACTIVE & TRANSFORMASI (.is-transforming)
+   ========================================================================== */
+#opening-logo:hover img {
+  opacity: 0.94;
+  transition: opacity 0.35s ease 0s, transform 0.35s ease 0s, filter 0.35s ease 0s;
+}
+
+#opening-logo:active img {
+  opacity: 0.9;
+  transform: scale(0.992);
+  transition: opacity 0.2s ease 0s, transform 0.2s ease 0s, filter 0.2s ease 0s;
+}
+
+#opening-logo.is-transforming img:not(#opening-logo-emboss) {
+  opacity: 0;
+  transform: scale(1);
+  filter: brightness(1);
+  transition:
+    opacity 1.55s cubic-bezier(0.22, 1, 0.36, 1) 0.2s,
+    transform 1.55s cubic-bezier(0.22, 1, 0.36, 1) 0.2s,
+    filter 1.55s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+
+#opening-logo.is-transforming #opening-logo-emboss {
+  opacity: 1;
+  transform: scale(1);
+  filter: brightness(1.02);
+  transition:
+    opacity 1.65s cubic-bezier(0.22, 1, 0.36, 1) 0.28s,
+    transform 1.65s cubic-bezier(0.22, 1, 0.36, 1) 0.28s,
+    filter 1.65s cubic-bezier(0.22, 1, 0.36, 1) 0.28s;
+}
+
+/* ==========================================================================
+   BLOK 4: FASE FOKUS AKHIR LOGO EMBOSS (.is-focus)
+   ========================================================================== */
+#opening-logo.is-focus img:not(#opening-logo-emboss) {
+  opacity: 0;
+  transition: opacity 0.6s ease-out 0s;
+}
+
+#opening-logo.is-focus #opening-logo-emboss {
+  opacity: 1;
+  transform: scale(1.08);
+  filter: brightness(1.05);
+  transition:
+    opacity 0.6s ease-out 0s,
+    transform 2.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s,
+    filter 2.4s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+}
+
+/* ==========================================================================
+   BLOK 5: ANIMASI KEMUNCULAN LOGO AWAL (@keyframes logoReveal)
+   ========================================================================== */
+@keyframes logoReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ==========================================================================
+   BLOK 6: OUTRO LOGO EMBOSS MENUJU JUDUL UNDANGAN (.is-revealing-title)
+   ========================================================================== */
+#opening-logo.is-revealing-title,
+#opening-page.is-revealing-title #opening-logo {
+  pointer-events: none;
+}
+
+#opening-logo.is-revealing-title img:not(#opening-logo-emboss),
+#opening-page.is-revealing-title #opening-logo img:not(#opening-logo-emboss) {
+  opacity: 0;
+  transition: opacity 0.45s ease-out 0s;
+}
+
+#opening-logo.is-revealing-title #opening-logo-emboss,
+#opening-page.is-revealing-title #opening-logo #opening-logo-emboss {
+  opacity: 0;
+  transform: scale(1.12);
+  transition:
+    opacity 1.45s cubic-bezier(0.22, 1, 0.36, 1) 1.05s,
+    transform 2.1s cubic-bezier(0.16, 1, 0.3, 1) 0s,
+    filter 1.45s cubic-bezier(0.22, 1, 0.36, 1) 1.05s;
+}

@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wisuda &amp; Studium Generale 2026</title>
+  <meta name="title" content="Wisuda &amp; Studium Generale 2026" />
+  <meta name="description" content="Undangan resmi Wisuda &amp; Studium Generale 2026." />
+
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:site_name" content="Wisuda &amp; Studium Generale 2026" />
+  <meta property="og:title" content="Wisuda &amp; Studium Generale 2026" />
+  <meta property="og:description" content="Undangan resmi Wisuda &amp; Studium Generale 2026." />
+  <meta property="og:image" content="https://undangan-wisuda-stmik-2026.netlify.app/assets/images/amplop-thumbnail.png" />
+  <meta property="og:image:secure_url" content="https://undangan-wisuda-stmik-2026.netlify.app/assets/images/amplop-thumbnail.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://undangan-wisuda-stmik-2026.netlify.app/" />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Inter:wght@300;400;500&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Dancing+Script:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="preload" as="video" href="assets/videos/portal-techno-opening.mp4" type="video/mp4" />
+
+  <!-- =====================================================================
+       [BLOK 01] PEMUATAN FILE CSS MODULAR
+       ===================================================================== -->
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/opening.css" />
+  <link rel="stylesheet" href="css/logo.css" />
+  <link rel="stylesheet" href="css/text.css" />
+  <link rel="stylesheet" href="css/video.css" />
+  <link rel="stylesheet" href="css/content.css" />
+  <link rel="stylesheet" href="css/mobile.css" />
+</head>
+<body>
+
+  <!-- =====================================================================
+       [BLOK 02] WADAH UTAMA HALAMAN PEMBUKA (#opening-page)
+       ===================================================================== -->
+  <main id="opening-page">
+    <div class="opening-highlight"></div>
+
+    <div class="portal-mask">
+      <video
+  class="opening-portal"
+  src="assets/videos/portal-techno-opening.mp4"
+  playsinline
+  muted
+  preload="auto">
+</video>
+    </div>
+
+    <div class="logo-opening">
+      <a href="#" id="opening-logo" aria-label="Buka undangan">
+        <img
+          src="assets/images/logo-stmik-kbm.png"
+          alt="Logo STMIK"
+        />
+        <img
+          src="assets/images/logo-stmik-emboss.png"
+          alt=""
+          id="opening-logo-emboss"
+        />
+      </a>
+    </div>
+
+  <div class="opening-text">
+      <p>Selamat Datang</p>
+      <span>Silakan tekan logo untuk membuka undangan</span>
+    </div>
+
+    <div class="invitation-title" aria-live="polite">
+      <p class="invitation-institution">STMIK PGRI Arungbinang Kebumen</p>
+      <h1 class="invitation-main-title">
+        WISUDA &amp; STUDIUM<br />GENERALE 2026
+      </h1>
+      <p class="invitation-theme">Digital Leadership for Future Innovators</p>
+      <a href="#isi-undangan" class="scroll-cue" aria-label="Gulir ke isi undangan">
+        <span class="scroll-cue-text">Gulir ke Informasi Acara</span>
+        <span class="scroll-cue-arrow" aria-hidden="true">↓</span>
+      </a>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       [BLOK 03] ISI UNDANGAN (#isi-undangan)
+       ===================================================================== -->
+  
+   <section id="isi-undangan" class="invitation-body" aria-label="Detail Undangan">
+    <!-- Elemen Audio -->
+ <!-- Elemen Audio -->
+    <audio id="audio-mars" preload="auto">
+      <source src="assets/audio/mars-stmik-diploma-2025.mp3" type="audio/mpeg" />
+    </audio>
+
+    <audio id="audio-guitar" preload="auto">
+      <source src="assets/audio/arpmedia-guitar-solo.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- Slider Musik Pojok Kanan Atas -->
+    <aside class="music-slider is-paused is-hidden-on-logo" id="music-slider" aria-label="Kontrol musik latar">
+      <!-- Pintu Slider Samping: sudut < tinggi ramping di kiri, kolom notasi ♫ + visualizer vertikal di kanan -->
+      <button
+        type="button"
+        class="music-drawer-tab"
+        id="music-drawer-tab"
+        aria-expanded="false"
+        aria-controls="music-drawer-panel"
+        aria-label="Buka atau tutup panel musik"
+      >
+        <svg
+          class="music-tab-angle"
+          viewBox="0 0 16 26"
+          width="14"
+          height="22"
+          fill="none"
+          aria-hidden="true"
+        >
+          <polyline
+            points="12,3 4,13 12,23"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+
+        <div class="music-tab-stack">
+          <span class="music-tab-note" aria-hidden="true">♫</span>
+
+          <!-- Audio Visualizer Vertikal di Pintu Slider (bawah notasi, hilang saat pause) -->
+          <div class="music-visualizer music-visualizer-vertical" id="music-visualizer" aria-hidden="true">
+            <span class="viz-bar"></span>
+            <span class="viz-bar"></span>
+            <span class="viz-bar"></span>
+            <span class="viz-bar"></span>
+            <span class="viz-bar"></span>
+          </div>
+        </div>
+      </button>
+
+      <!-- Isi Panel Musik -->
+      <div class="music-drawer-panel" id="music-drawer-panel">
+        <!-- 1. Tombol Play / Pause -->
+        <button
+          type="button"
+          class="music-toggle-btn"
+          id="music-toggle-btn"
+          aria-pressed="true"
+          aria-label="Jeda atau putar musik"
+        >
+          <span class="music-btn-icon" id="music-btn-icon" aria-hidden="true">▶</span>
+          <span class="music-btn-label" id="music-btn-label">Play</span>
+        </button>
+
+        <!-- 2. Daftar Trek Interaktif (Klik langsung ganti lagu ala playlist album) -->
+        <div class="music-credits" role="group" aria-label="Pilih lagu di playlist">
+          <button
+            type="button"
+            class="music-line music-line-primary is-active"
+            id="credit-mars"
+            data-track-index="0"
+            aria-pressed="true"
+          >
+            <span class="music-prefix">Live Perform:</span>
+            <span class="music-title">Mars STMIK PGRI Arungbinang Kebumen - Wisuda Diploma 2025</span>
+          </button>
+          <button
+            type="button"
+            class="music-line music-line-secondary"
+            id="credit-guitar"
+            data-track-index="1"
+            aria-pressed="false"
+          >
+            <span class="music-prefix">Solo Guitar:</span>
+            <span class="music-title">Arpmedia - Pixabay</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- [BLOK 03A] LAPISAN GARIS TECHNO & RASI CAHAYA -->
+    <div class="techno-lines" aria-hidden="true">
+      <span class="t-line t-line-left">
+        <span class="t-beam t-beam-left"></span>
+      </span>
+      <span class="t-line t-line-right">
+        <span class="t-beam t-beam-right"></span>
+      </span>
+      <span class="t-node t-node-top"></span>
+      <span class="t-node t-node-mid"></span>
+    </div>
+
+
+    <div class="invitation-container">
+      <!-- [BLOK 03B] PEMBUKA & AJAKAN -->
+      <article class="content-block block-intro" data-stage="01" aria-label="Pembuka Undangan">
+        <p class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+        <p class="salam-pembuka">Assalamu'alaikum wr. wb.</p>
+        <p class="lead-text">
+          Mengharap rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara
+          bersama-sama merayakan
+          <strong>Wisuda &amp; Studium Generale 2026 STMIK PGRI Arungbinang Kebumen</strong>.
+        </p>
+      </article>
+
+      <!-- [BLOK 03C] WAKTU, TEMPAT, QR & TOMBOL LOKASI -->
+      <section class="content-block block-schedule" aria-labelledby="jadwal-title">
+        <p class="chapter-kicker">AKSES ACARA</p>
+        <h2 id="jadwal-title" class="section-heading">Waktu &amp; Tempat Pelaksanaan</h2>
+
+        <dl class="schedule-meta">
+          <div class="meta-row">
+            <dt>Hari &amp; Tanggal</dt>
+            <dd>Sabtu, 12 Desember 2026</dd>
+          </div>
+          <div class="meta-row">
+            <dt>Pukul</dt>
+            <dd>08.30 – 13.00 WIB</dd>
+          </div>
+          <div class="meta-row">
+            <dt>Tempat</dt>
+            <dd>
+              <strong>Mexolie Hotel</strong>
+              <span>Jl. Stasiun No. 8 Panjer, Kebumen</span>
+            </dd>
+          </div>
+        </dl>
+
+<div class="location-beacon">
+  <div class="map-drawer" data-map-drawer>
+    <button
+      type="button"
+      class="map-drawer-bar"
+      aria-expanded="false"
+      aria-controls="mexolie-map-panel"
+    >
+      <span class="map-drawer-title">Denah (Panduan Arah Kebumen)</span>
+      <span class="map-drawer-control">
+        <span class="map-drawer-hint">*ketuk untuk menampilkan</span>
+        <span class="map-drawer-chevron" aria-hidden="true">
+          <svg
+            viewBox="0 0 32 20"
+            width="28"
+            height="18"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <!-- Lapisan chevron atas (lebih lebar) -->
+            <polyline
+              points="3,4 16,12 29,4"
+              stroke="#f8dfaa"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <!-- Lapisan chevron bawah (lebih ringkas untuk aksen futuristik) -->
+            <polyline
+              points="8,10.5 16,16 24,10.5"
+              stroke="rgba(230, 198, 136, 0.58)"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+      </span>
+    </button>
+
+    <div id="mexolie-map-panel" class="map-drawer-collapse">
+      <div class="map-drawer-inner">
+        <figure class="venue-map-card" aria-label="Peta jalan sekitar Mexolie Hotel Kebumen">
+          <div class="venue-map-canvas">
+            <svg
+              class="venue-map-svg"
+              viewBox="0 0 640 360"
+              width="100%"
+              height="100%"
+              role="img"
+              aria-label="Denah jalan menuju Mexolie Hotel Kebumen di Jl. Stasiun sekitar Alun-Alun Kebumen dan Stasiun Kebumen"
+            >
+              <defs>
+                <radialGradient id="centerVenueGlow" cx="50%" cy="50%" r="48%">
+                  <stop offset="0%" stop-color="#f8dfaa" stop-opacity="0.11" />
+                  <stop offset="70%" stop-color="#d7a94d" stop-opacity="0.03" />
+                  <stop offset="100%" stop-color="#140f08" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="compassPocketGlow" cx="50%" cy="50%" r="55%">
+                  <stop offset="0%" stop-color="#f8dfaa" stop-opacity="0.12" />
+                  <stop offset="100%" stop-color="#140f08" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <!-- Latar & blok kota -->
+              <rect width="640" height="360" fill="#16110a" />
+              <rect x="24" y="22" width="164" height="86" rx="8" fill="#1d170e" stroke="rgba(230,198,136,0.10)" />
+              <rect x="212" y="22" width="216" height="86" rx="8" fill="#1d170e" stroke="rgba(230,198,136,0.10)" />
+              <rect x="452" y="22" width="164" height="86" rx="8" fill="#1d170e" stroke="rgba(230,198,136,0.10)" />
+              <rect x="24" y="132" width="164" height="168" rx="8" fill="#1d170e" stroke="rgba(230,198,136,0.10)" />
+              <rect x="212" y="132" width="216" height="168" rx="8" fill="#20190f" stroke="rgba(230,198,136,0.14)" />
+              <rect x="452" y="132" width="164" height="168" rx="8" fill="#1d170e" stroke="rgba(230,198,136,0.10)" />
+
+              <!-- Jaringan jalan -->
+              <path d="M 0 120 L 640 120" stroke="rgba(230,198,136,0.42)" stroke-width="7.5" />
+              <path d="M 0 312 L 640 312" stroke="rgba(230,198,136,0.28)" stroke-width="6" />
+              <path d="M 200 0 L 200 360" stroke="rgba(230,198,136,0.34)" stroke-width="7" />
+              <path d="M 440 0 L 440 360" stroke="rgba(230,198,136,0.28)" stroke-width="5.5" />
+
+              <!-- Label jalan bersih (sans-serif) -->
+              <rect x="224" y="96" width="96" height="17" rx="4" fill="#16110a" stroke="rgba(230,198,136,0.20)" />
+              <text x="272" y="108" text-anchor="middle" fill="#e6c688" font-size="10.5" font-weight="600" class="map-label-sans">
+                Jl. Stasiun
+              </text>
+
+              <rect x="34" y="301" width="84" height="17" rx="4" fill="#16110a" stroke="rgba(230,198,136,0.18)" />
+              <text x="76" y="313" text-anchor="middle" fill="rgba(246,238,220,0.76)" font-size="10" class="map-label-sans">
+                Jl. Pahlawan
+              </text>
+
+              <rect x="176" y="38" width="16" height="60" rx="4" fill="#16110a" stroke="rgba(230,198,136,0.18)" />
+              <text x="187" y="68" text-anchor="middle" fill="rgba(246,238,220,0.72)" font-size="9.5" transform="rotate(-90 187 68)" class="map-label-sans">
+                Jl. Pemuda
+              </text>
+
+              <!-- Patokan sekitar Kebumen (sans-serif) -->
+              <g transform="translate(106, 214)">
+                <rect x="-54" y="-17" width="108" height="34" rx="7" fill="#151009" stroke="rgba(230,198,136,0.32)" />
+                <circle cx="-38" cy="0" r="3.2" fill="#d7a94d" />
+                <text x="-29" y="-2" fill="#f6eedc" font-size="10" font-weight="600" class="map-label-sans">Alun-Alun</text>
+                <text x="-29" y="10" fill="rgba(246,238,220,0.68)" font-size="9" class="map-label-sans">Kebumen</text>
+              </g>
+
+              <g transform="translate(534, 226)">
+                <rect x="-54" y="-17" width="108" height="34" rx="7" fill="#151009" stroke="rgba(230,198,136,0.32)" />
+                <circle cx="-38" cy="0" r="3.2" fill="#d7a94d" />
+                <text x="-29" y="-2" fill="#f6eedc" font-size="10" font-weight="600" class="map-label-sans">Stasiun</text>
+                <text x="-29" y="10" fill="rgba(246,238,220,0.68)" font-size="9" class="map-label-sans">Kebumen</text>
+              </g>
+
+              <g transform="translate(106, 65)">
+                <rect x="-56" y="-15" width="112" height="30" rx="7" fill="#151009" stroke="rgba(230,198,136,0.22)" />
+                <text x="0" y="4" text-anchor="middle" fill="rgba(246,238,220,0.76)" font-size="9.5" class="map-label-sans">
+                  Arah Tugu Lawet
+                </text>
+              </g>
+
+              <!-- Garis penghubung arah ke titik tengah -->
+              <path
+                d="M 162 214 L 274 214"
+                fill="none"
+                stroke="rgba(248,223,170,0.48)"
+                stroke-width="1.5"
+                stroke-dasharray="4 4"
+              />
+              <path
+                d="M 478 226 L 414 226 L 414 214 L 366 214"
+                fill="none"
+                stroke="rgba(248,223,170,0.48)"
+                stroke-width="1.5"
+                stroke-dasharray="4 4"
+              />
+
+              <!-- Sorotan halus, gedung bertoga, LOKASI (serif), dan Mexolie Hotel Kebumen (sans-serif) -->
+              <circle cx="320" cy="202" r="64" fill="url(#centerVenueGlow)" />
+              <g transform="translate(320, 196)">
+                <rect
+                  x="-23"
+                  y="-13"
+                  width="46"
+                  height="32"
+                  rx="4"
+                  fill="#19130b"
+                  stroke="#e6c688"
+                  stroke-width="1.35"
+                />
+                <line x1="-11" y1="-1" x2="-11" y2="19" stroke="rgba(230,198,136,0.25)" stroke-width="1" />
+                <line x1="11" y1="-1" x2="11" y2="19" stroke="rgba(230,198,136,0.25)" stroke-width="1" />
+                <rect x="-4.5" y="9" width="9" height="10" rx="1.5" fill="#140f08" stroke="rgba(230,198,136,0.45)" stroke-width="1" />
+
+                <polygon
+                  points="0,-24 16,-16.5 0,-9 -16,-16.5"
+                  fill="#261e11"
+                  stroke="#f8dfaa"
+                  stroke-width="1.25"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M -7.5,-13 L -7.5,-7.5 C -7.5,-4.5 7.5,-4.5 7.5,-7.5 L 7.5,-13"
+                  fill="#16110a"
+                  stroke="#e6c688"
+                  stroke-width="1.15"
+                />
+                <line x1="13" y1="-15.5" x2="13" y2="-6.5" stroke="#f8dfaa" stroke-width="1.15" stroke-linecap="round" />
+
+                <text x="0" y="32" text-anchor="middle" fill="#e6c688" font-size="9" font-weight="700" letter-spacing="1.6" class="map-label-serif">
+                  LOKASI
+                </text>
+                <text x="0" y="45" text-anchor="middle" fill="#f6eedc" font-size="10.5" font-weight="600" class="map-label-sans">
+                  Mexolie Hotel Kebumen
+                </text>
+              </g>
+
+              <!-- Kompas di pojok kanan atas tanpa garis vertikal di bawah rounded rectangle -->
+              <g class="map-compass-node" transform="translate(534, 65)">
+                <rect
+                  x="-46"
+                  y="-36"
+                  width="92"
+                  height="72"
+                  rx="12"
+                  fill="#16110a"
+                  stroke="rgba(230,198,136,0.38)"
+                  stroke-width="1.2"
+                />
+                <circle cx="0" cy="0" r="30" fill="url(#compassPocketGlow)" />
+                <circle
+                  cx="0"
+                  cy="0"
+                  r="20"
+                  fill="rgba(20, 15, 8, 0.85)"
+                  stroke="rgba(230, 198, 136, 0.50)"
+                  stroke-width="1.15"
+                />
+                <circle
+                  cx="0"
+                  cy="0"
+                  r="13.5"
+                  fill="none"
+                  stroke="rgba(248, 223, 170, 0.22)"
+                  stroke-width="0.85"
+                  stroke-dasharray="2.5 2.5"
+                />
+                <line x1="0" y1="-14.5" x2="0" y2="14.5" stroke="rgba(230,198,136,0.32)" stroke-width="1" />
+                <line x1="-14.5" y1="0" x2="14.5" y2="0" stroke="rgba(230,198,136,0.32)" stroke-width="1" />
+                <polyline points="-3.5,-10.5 0,-14.5 3.5,-10.5" fill="none" stroke="#f8dfaa" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+                <polyline points="10.5,-3.5 14.5,0 10.5,3.5" fill="none" stroke="rgba(230,198,136,0.72)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+                <polyline points="3.5,10.5 0,14.5 -3.5,10.5" fill="none" stroke="rgba(230,198,136,0.72)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+                <polyline points="-10.5,3.5 -14.5,0 -10.5,-3.5" fill="none" stroke="rgba(230,198,136,0.72)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="0" cy="0" r="2" fill="#f8dfaa" />
+
+                <text x="0" y="-23" text-anchor="middle" fill="#f8dfaa" font-size="8.2" font-weight="700" class="map-label-sans">U</text>
+                <text x="0" y="29.5" text-anchor="middle" fill="rgba(230,198,136,0.76)" font-size="8.2" font-weight="700" class="map-label-sans">S</text>
+                <text x="26" y="3" text-anchor="middle" fill="rgba(230,198,136,0.76)" font-size="8.2" font-weight="700" class="map-label-sans">T</text>
+                <text x="-26" y="3" text-anchor="middle" fill="rgba(230,198,136,0.76)" font-size="8.2" font-weight="700" class="map-label-sans">B</text>
+              </g>
+            </svg>
+          </div>
+
+          <figcaption class="venue-map-footnote">
+            <span>Denah patokan sekitar pusat kota Kebumen (bukan skala peta resmi).</span>
+            <span>Gunakan tombol "Buka di Google Maps" di bawah untuk navigasi langsung.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+ <div class="beacon-actions">
+    <p class="beacon-note">
+      Akses cepat perjalanan ke Mexolie Hotel Kebumen.
+    </p>
+    <a
+      class="maps-cta-btn"
+      href="https://www.google.com/maps/place/Mexolie+Hotel+Kebumen/@-7.6815075,109.6624883,16.5z/data=!4m9!3m8!1s0x2e7aca1de2e562af:0x670975ffc1b960d8!5m2!4m1!1i2!8m2!3d-7.6809836!4d109.6626155!16s%2Fg%2F11btyt81_n?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span>Buka di Google Maps</span>
+      <span aria-hidden="true">↗</span>
+    </a>
+ </div>
+</div>
+
+<div class="section-divider" aria-hidden="true"></div>
+
+<!-- [BLOK 03D] SUSUNAN ACARA -->
+<section class="undangan-section rundown-section" aria-labelledby="judul-susunan-acara">
+  <header class="section-header">
+    <p class="chapter-kicker">RANGKAIAN KEGIATAN</p>
+    <h2 id="judul-susunan-acara" class="section-title">Susunan Acara</h2>
+    <p class="rundown-subtitle">Wisuda &amp; Studium Generale 2026 · STMIK PGRI Arungbinang Kebumen</p>
+  </header>
+
+        <ol class="rundown-list">
+  <li class="rundown-item">Menyanyikan Lagu Indonesia Raya</li>
+  <li class="rundown-item">Pembukaan Sidang Senat Terbuka</li>
+  <li class="rundown-item">Pembacaan SK Wisuda</li>
+  <li class="rundown-item">Prosesi Wisuda</li>
+  <li class="rundown-item">Ikrar Alumni</li>
+  <li class="rundown-item">Penghargaan Mahasiswa Berprestasi</li>
+  <li class="rundown-item">Kesan &amp; Pesan</li>
+  <li class="rundown-item">Laporan Ketua Panitia</li>
+  <li class="rundown-item">Sambutan Ketua STMIK PGRI Arungbinang Kebumen</li>
+  <li class="rundown-item">Sambutan Ketua BPH STMIK PGRI Arungbinang Kebumen</li>
+  <li class="rundown-item">Sambutan Bupati Kebumen</li>
+
+  <!-- Kotak narasumber terintegrasi langsung pada sesi Studium Generale 2026 -->
+ <li class="rundown-item rundown-item--hero">
+  <div class="speaker-card">
+    <span class="speaker-label">ACARA INTI · STUDIUM GENERALE 2026</span>
+    <h3 class="speaker-name">Dr. Ir. Taufik Adityawarman, MM., PMP, IPU</h3>
+    <p class="speaker-role speaker-role--lead">NARASUMBER UTAMA</p>
+    <p class="speaker-role">Wakil Direktur Utama PT Pertamina Patra Niaga</p>
+  </div>
+</li>
+
+ <li class="rundown-item">Doa Penutup</li>
+</ol>
+
+      <!-- [BLOK 03F] PENUTUP HORMAT, TANDA TANGAN & STEMPEL -->
+      <div class="closing-note">
+        <p class="closing-text">
+          Kehadiran Bapak/Ibu/Saudara menjadi kehormatan dan kebahagiaan tersendiri bagi kami.
+        </p>
+        <p class="salam-penutup">Wassalamu'alaikum wr. wb.</p>
+
+        <div class="organizers-grid">
+          <div class="organizer-item">
+            <div class="sign-stamp-group">
+              <img
+                src="assets/images/ttd-Pak Muhyat.png"
+                alt="Tanda tangan Muhyat, S.E., M.E."
+                class="sign-img sign-img--muhyat"
+              />
+              <img
+                src="assets/images/stempel-stmik.png"
+                alt="Stempel STMIK PGRI Arungbinang Kebumen"
+                class="stamp-img stamp-img--stmik"
+              />
+            </div>
+            <span class="organizer-role">Ketua STMIK PGRI Arungbinang Kebumen</span>
+            <strong class="organizer-leader">Muhyat, S.E., M.E.</strong>
+          </div>
+
+          <div class="organizer-item">
+            <div class="sign-stamp-group">
+              <img
+                src="assets/images/ttd-Pak Fatkhul.png"
+                alt="Tanda tangan M. Fatkhul Maskur"
+                class="sign-img sign-img--fatkhul"
+              />
+              <img
+                src="assets/images/stempel-panita.png"
+                alt="Stempel Panitia Wisuda dan Studium Generale 2026"
+                class="stamp-img stamp-img--panita"
+              />
+            </div>
+            <span class="organizer-role">Ketua Panitia Wisuda &amp; Studium Generale 2026</span>
+            <strong class="organizer-leader">M. Fatkhul Maskur</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SLOGAN KAMPUS & AKSES MINIMALIS SITUS RESMI KAMPUS
+       Urutan: Slogan -> Akses Kampus (IG · Situs Web Fokus · Maps) -> Sponsor
+       ===================================================================== -->
+  <p class="campus-slogan-signature">Bersama Membangun Talenta Digital untuk Indonesia Maju</p>
+
+  <div class="campus-access-minimal">
+    <p class="campus-access-title">Akses STMIK PGRI Arungbinang Kebumen</p>
+
+    <div class="campus-icon-row" role="group" aria-label="Tautan resmi STMIK PGRI Arungbinang Kebumen">
+      <!-- 1. Kiri: Instagram -->
+      <a
+        class="campus-icon-btn campus-icon-btn--side"
+        href="https://www.instagram.com/stmik_kebumen/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Instagram STMIK PGRI Arungbinang Kebumen"
+        title="Instagram STMIK PGRI Arungbinang Kebumen"
+      >
+        <svg
+          class="campus-icon"
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.65"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="3" y="3" width="18" height="18" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+
+      <!-- 2. Tengah (Fokus): Situs Web (Bola Jaringan + Toga) -->
+      <a
+        class="campus-icon-btn campus-icon-btn--primary"
+        href="https://stmikkebumen.ac.id/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Situs Web Resmi STMIK PGRI Arungbinang Kebumen"
+        title="Situs Web Resmi STMIK PGRI Arungbinang Kebumen"
+      >
+        <svg
+          class="campus-globe-toga-icon"
+          viewBox="0 0 36 36"
+          width="26"
+          height="26"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <!-- Bola jaringan (globe) -->
+          <circle cx="18" cy="21.5" r="10" />
+          <ellipse cx="18" cy="21.5" rx="4.9" ry="10" />
+          <line x1="8.2" y1="21.5" x2="27.8" y2="21.5" />
+          <path d="M10.5 16c2.1 1 4.7 1.6 7.5 1.6s5.4-.6 7.5-1.6" />
+          <path d="M10.5 27c2.1-1 4.7-1.6 7.5-1.6s5.4.6 7.5 1.6" />
+
+          <!-- Topi toga di atas bola jaringan -->
+          <polygon
+            points="18,3.2 28,7.5 18,11.8 8,7.5"
+            fill="rgba(230, 198, 136, 0.16)"
+          />
+          <path d="M12.6 9.6v3.2c0 1.3 2.4 2.3 5.4 2.3s5.4-1 5.4-2.3V9.6" />
+          <line x1="27.1" y1="8" x2="27.1" y2="13.8" />
+        </svg>
+      </a>
+
+      <!-- 3. Kanan: Google Maps -->
+      <a
+        class="campus-icon-btn campus-icon-btn--side"
+        href="https://www.google.com/maps/place/AMIK+PGRI+KEBUMEN/@-7.6839107,109.6639948,17z/data=!3m1!4b1!4m6!3m5!1s0x2e7ac95e97c6b1b1:0x1feb6340cd2e17f6!8m2!3d-7.683916!4d109.6665697!16s%2Fg%2F11v0zgjwzc?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Lokasi Kampus di Google Maps"
+        title="Lokasi Kampus di Google Maps"
+      >
+        <svg
+          class="campus-icon"
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.65"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 21.5s6.5-6.2 6.5-11.5a6.5 6.5 0 1 0-13 0c0 5.3 6.5 11.5 6.5 11.5z" />
+          <circle cx="12" cy="10" r="2.3" />
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       BAGIAN PENUTUP: SPONSOR UTAMA, SPONSOR PENDUKUNG & KREDIT DESAINER
+       Target kontainer utama: #isi-undangan
+       ===================================================================== -->
+  <section class="undangan-section closing-credits" aria-label="Sponsor dan Kredit">
+
+    <!-- Blok utama: sponsor utama (logo + nama) dan daftar sponsor pendukung -->
+    <div class="sponsor-group">
+
+      <!-- Sub-blok sponsor utama -->
+      <p class="sponsor-tier">SPONSOR UTAMA</p>
+      <div class="sponsor-grid--main">
+        <img
+          class="sponsor-logo--main"
+          src="assets/images/pertamina-patra-niaga.png"
+          alt="Pertamina Patra Niaga"
+          loading="lazy"
+        />
+        <p class="sponsor-main-name">PERTAMINA PATRA NIAGA</p>
+      </div>
+
+      <!-- Sub-blok sponsor pendukung (teks) -->
+      <p class="sponsor-tier sponsor-tier--sub">Sponsor Pendukung</p>
+      <p class="sponsor-sub">Yayasan PGRI · BANK BRI · DESLE · VARISHA</p>
+
+    </div>
+    <!-- Akhir .sponsor-group -->
+
+    <!-- Blok kredit pembuat, tombol WA & software -->
+    <div class="designer-credit-block">
+      <p class="designer-credit">Desain oleh: <strong>ORZIP Wonoyoso</strong></p>
+
+      <a
+        class="designer-wa-link"
+        href="https://wa.me/6285804229834"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Hubungi ORZIP Wonoyoso via WhatsApp di +6285804229834"
+      >
+        <svg
+          class="wa-icon"
+          viewBox="0 0 24 24"
+          width="14"
+          height="14"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.86 11.86 0 0 0 5.77 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43zm-8.44 18.33h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.38a9.85 9.85 0 0 1-1.51-5.28c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.89-9.89 9.89zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z" />
+        </svg>
+        <span class="designer-phone">+6285804229834</span>
+      </a>
+
+      <p class="power-credit">Powered by Visual Studio Code &bull; 2026</p>
+    </div>
+  </section>
+  <!-- =====================================================================
+       AKHIR BAGIAN PENUTUP (#isi-undangan .closing-credits)
+       ===================================================================== -->
+
+  <!-- =====================================================================
+       [BLOK 04] PEMUATAN SCRIPT INTERAKSI & ANIMASI
+       ===================================================================== -->
+  <script src="script.js"></script>
+  <script src="js/mobile.js"></script>
+</body>
+</html>
