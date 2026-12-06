@@ -1537,6 +1537,21 @@ html.is-opening-locked #isi-undangan {
    ===================================================================== */
 
 /* =====================================================================
+   FONT LOKAL SIGNATURE (ROYALTYSIGNATURE)
+   ===================================================================== */
+@font-face {
+  font-family: "RoyaltySignature";
+  src: url("../assets/fonts/Royalty Free.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* =====================================================================
+   [SLOGAN KAMPUS] SEBARIS, SCRIPT SIGNATURE HALUS & TIDAK MENDOMINASI
+   ===================================================================== */
+
+/* =====================================================================
    [SLOGAN KAMPUS] SEBARIS, SCRIPT SIGNATURE HALUS & TIDAK MENDOMINASI
    ===================================================================== */
 
@@ -1545,20 +1560,20 @@ html.is-opening-locked #isi-undangan {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 860px;
-  margin: 14px auto 8px !important;
-  padding: 2px 16px !important;
+  max-width: 960px;
+  margin: 16px auto 12px !important;
+  padding: 4px 16px !important;
   box-sizing: border-box;
   text-align: center !important;
   white-space: nowrap !important;
-  font-family: "Alex Brush", "Dancing Script", cursive !important;
-  font-size: clamp(1.15rem, 1.9vw, 1.55rem) !important;
+  font-family: "RoyaltySignature", "Alex Brush", "Dancing Script", cursive !important;
+  font-size: clamp(1.45rem, 2.5vw, 2.05rem) !important;
   font-weight: 400 !important;
   font-style: normal !important;
   letter-spacing: 0.02em !important;
-  word-spacing: 0.06em !important;
-  line-height: 1.4 !important;
-  color: rgba(230, 198, 136, 0.72) !important;
+  word-spacing: 0.07em !important;
+  line-height: 1.45 !important;
+  color: rgba(230, 198, 136, 0.82) !important;
   background: none !important;
   border: none !important;
 }
@@ -1568,10 +1583,10 @@ html.is-opening-locked #isi-undangan {
   #isi-undangan .campus-slogan-signature {
     white-space: normal !important;
     max-width: 94vw;
-    margin: 12px auto 6px !important;
+    margin: 14px auto 10px !important;
     padding: 0 8px !important;
-    font-size: clamp(1.05rem, 4.4vw, 1.28rem) !important;
-    line-height: 1.45 !important;
+    font-size: clamp(1.28rem, 5.2vw, 1.6rem) !important;
+    line-height: 1.5 !important;
   }
 }
 
@@ -1666,6 +1681,11 @@ html.is-opening-locked #isi-undangan {
    [BLOK SPONSOR & KREDIT FINAL] TANPA TIMPAAN & TOMBOL WA HALUS
    ===================================================================== */
 
+.closing-credits .sponsor-grid--main,
+#isi-undangan .sponsor-grid--main {
+  margin-bottom: 14px !important;
+}
+
 .closing-credits .sponsor-sub,
 #isi-undangan .sponsor-sub {
   display: inline-block !important;
@@ -1754,14 +1774,25 @@ html.is-opening-locked #isi-undangan {
   color: rgba(230, 198, 136, 0.7) !important;
 }
 
+.closing-credits .tech-credit-group,
+#isi-undangan .tech-credit-group {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 2px !important;
+  margin-top: 2px !important;
+}
+
 .closing-credits .power-credit,
-#isi-undangan .power-credit {
-  margin: 2px auto 0 !important;
+#isi-undangan .power-credit,
+.closing-credits .sound-credit,
+#isi-undangan .sound-credit {
+  margin: 0 auto !important;
   font-family: "Plus Jakarta Sans", "Inter", sans-serif !important;
   font-size: 0.7rem !important;
   font-weight: 400 !important;
   letter-spacing: 0.04em !important;
-  line-height: 1.5 !important;
+  line-height: 1.35 !important;
   text-align: center !important;
   color: rgba(239, 229, 207, 0.48) !important;
 }
@@ -1791,4 +1822,5 @@ html.is-opening-locked #isi-undangan {
     letter-spacing: 0.05em !important;
   }
 }
+
 /* Tambahkan @media (max-width: 768px) di sini setelah layout desktop oke */
