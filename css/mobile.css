@@ -186,3 +186,79 @@
     line-height: 1.65;
   }
 }
+
+/* =====================================================================
+   [BLOK SPONSOR - MOBILE ONLY] HIRARKI UTAMA PERTAMINA & GRID 2X2 (ATAS 2, BAWAH 2)
+   Berlaku hanya di bawah 640px; tidak menyentuh layout & ukuran desktop.
+   ===================================================================== */
+@media (max-width: 639.98px) {
+  /* 1. Kartu & jarak vertikal di ponsel */
+  .closing-credits .sponsor-card,
+  #isi-undangan .sponsor-card {
+    padding: 20px 14px 24px !important;
+    border-radius: 16px !important;
+  }
+
+  .closing-credits .sponsor-tier,
+  #isi-undangan .sponsor-tier {
+    margin-bottom: 14px !important;
+    font-size: 0.66rem !important;
+    letter-spacing: 0.22em !important;
+  }
+
+  /* 2. Hirarki Utama (Ponsel): Pertamina Patra Niaga dibuat lebih menonjol */
+  .closing-credits .sponsor-grid--main,
+  #isi-undangan .sponsor-grid--main {
+    margin-bottom: 24px !important;
+  }
+
+  .closing-credits .sponsor-logo--main,
+  #isi-undangan .sponsor-logo--main {
+    max-width: min(260px, 76vw) !important;
+    max-height: 92px !important;
+  }
+
+  /* 3. Grid Pendukung (Ponsel): Atas 2, Bawah 2 */
+  .closing-credits .sponsor-grid--sub,
+  #isi-undangan .sponsor-grid--sub {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px 14px !important;
+    max-width: 100% !important;
+  }
+
+  .closing-credits .sponsor-item--sub,
+  #isi-undangan .sponsor-item--sub {
+    min-height: 68px !important;
+    padding: 2px 4px !important;
+  }
+
+  .closing-credits .sponsor-logo--sub,
+  #isi-undangan .sponsor-logo--sub {
+    max-height: 40px !important;
+  }
+
+  /* 4. Kalibrasi optik 4 logo khusus ponsel agar tetap setara di baris atas & bawah */
+  .closing-credits .sponsor-logo--sub.is-bri,
+  #isi-undangan .sponsor-logo--sub.is-bri {
+    max-width: 88px !important;
+    max-height: 30px !important;
+  }
+
+  .closing-credits .sponsor-logo--sub.is-royal,
+  #isi-undangan .sponsor-logo--sub.is-royal {
+    max-width: 86px !important;
+    max-height: 54px !important;
+  }
+
+  .closing-credits .sponsor-logo--sub.is-desle,
+  #isi-undangan .sponsor-logo--sub.is-desle {
+    max-width: 94px !important;
+    max-height: 32px !important;
+  }
+
+  .closing-credits .sponsor-logo--sub.is-varisha,
+  #isi-undangan .sponsor-logo--sub.is-varisha {
+    max-width: 84px !important;
+    max-height: 64px !important;
+  }
+}
