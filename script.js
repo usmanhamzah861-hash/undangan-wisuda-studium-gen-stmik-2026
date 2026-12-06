@@ -73,6 +73,13 @@ function triggerHybridTitleReveal() {
    Mengaktifkan status transisi pembuka, menyalakan audio video portal,
    dan menjalankan pemantau fokus dengan timer cadangan bila video tertahan.
    ===================================================================== */
+/* =====================================================================
+   [BLOK 04] AKSI KLIK LOGO & PEMUTARAN VIDEO PORTAL
+   Mengaktifkan status transisi pembuka, menyalakan audio video portal,
+   dan menjalankan pemantau fokus dengan timer cadangan bila video tertahan.
+   ===================================================================== */
+let endFallbackTimerId = null;
+
 function handleOpeningStart(event) {
   if (event) {
     event.preventDefault();
@@ -93,6 +100,9 @@ function handleOpeningStart(event) {
   }
 
   openingPortal.muted = false;
+  openingPortal.playsInline = true;
+  openingPortal.setAttribute("playsinline", "");
+  openingPortal.setAttribute("webkit-playsinline", "");
 
   if (openingPortal.readyState >= 2 && openingPortal.currentTime > 0) {
     try {
@@ -102,9 +112,19 @@ function handleOpeningStart(event) {
     }
   }
 
+  const scheduleEndFallback = function () {
+    clearTimeout(endFallbackTimerId);
+    endFallbackTimerId = window.setTimeout(function () {
+      if (!hasTriggeredTitleReveal) {
+        triggerHybridTitleReveal();
+      }
+    }, 4500);
+  };
+
   const startMonitor = function () {
     cancelAnimationFrame(focusMonitorId);
     focusMonitorId = requestAnimationFrame(monitorFocusZoom);
+    scheduleEndFallback();
   };
 
   const playPromise = openingPortal.play();
@@ -115,6 +135,11 @@ function handleOpeningStart(event) {
       })
       .catch(function () {
         openingPortal.addEventListener("playing", startMonitor, { once: true });
+        window.setTimeout(function () {
+          if (!hasTriggeredTitleReveal && openingPortal.paused) {
+            triggerHybridTitleReveal();
+          }
+        }, 1200);
       });
   } else {
     startMonitor();
@@ -165,6 +190,24 @@ openingLogo?.addEventListener("pointerdown", function () {
     }
   } catch (_) {}
 });
+
+// Cadangan akhir jika video macet / tidak memicu 'ended' atau 'error' di ponsel
+openingPortal?.addEventListener("stalled", function () {
+  if (isOpeningStarted && !hasTriggeredTitleReveal) {
+    triggerHybridTitleReveal();
+  }
+});
+
+// Jika pengguna menyentuh layar saat transisi pembuka sudah berjalan dan tertahan
+openingPage?.addEventListener(
+  "touchstart",
+  function () {
+    if (isOpeningStarted && !hasTriggeredTitleReveal) {
+      triggerHybridTitleReveal();
+    }
+  },
+  { passive: true }
+);
 
 /* =====================================================================
    [BLOK 06] PENGAMAN PEMBERSIH BORDER / MARGIN & TAP HIGHLIGHT

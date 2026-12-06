@@ -58,6 +58,22 @@
 }
 
 /* ==========================================================================
+   BLOK 2B: PENGAMAN ANTI LAYAR HITAM TERTAHAN (#opening-page::after)
+   ========================================================================== */
+#opening-page.is-force-open::after,
+#opening-page.is-opening.is-force-open::after,
+#opening-page.is-transition-end.is-force-open::after {
+  opacity: 0 !important;
+  transition: opacity 0.4s ease 0s !important;
+  pointer-events: none !important;
+}
+
+#opening-page.is-force-open .opening-highlight {
+  opacity: 0.65 !important;
+  transition: opacity 0.6s ease 0s !important;
+}
+
+/* ==========================================================================
    BLOK 3: CAHAYA LATAR AWAL (.opening-highlight)
    ========================================================================== */
 .opening-highlight {
