@@ -1429,23 +1429,21 @@ html.is-opening-locked #isi-undangan {
 }
 
 /* =====================================================================
-   [BLOK SPONSOR] LATAR GELAP POLOS, SPONSOR UTAMA & PENDUKUNG
+   [BLOK SPONSOR & KREDIT] LATAR, KONTAINER, HIRARKI, OPTIK & FILTER WARNA
    ===================================================================== */
 
-/* Kembalikan latar belakang gelap polos tanpa semburat cahaya */
+/* --- 0. LATAR BELAKANG SEKSI & WADAH PENUTUP --- */
 #isi-undangan.invitation-body {
   background-color: #050505 !important;
   background-image: none !important;
   padding-bottom: clamp(96px, 13vh, 148px) !important;
 }
 
-/* Rapikan jarak setelah blok pengesahan agar tidak terlalu jauh */
 #isi-undangan .organizers-grid {
   margin-bottom: 8px !important;
   padding-bottom: 20px !important;
 }
 
-/* Panjangkan lapisan garis techno hingga dasar seksi */
 #isi-undangan .techno-lines,
 #isi-undangan .t-line {
   top: 0 !important;
@@ -1457,19 +1455,33 @@ html.is-opening-locked #isi-undangan {
 #isi-undangan .closing-credits {
   position: relative;
   z-index: 2;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 24px !important;
   width: 100%;
   max-width: 720px;
   margin: 0 auto clamp(76px, 11vh, 120px) !important;
-  padding: clamp(20px, 3vh, 28px) clamp(14px, 3vw, 24px) clamp(48px, 7.5vh, 80px) !important;
+  padding: 0 clamp(14px, 3vw, 24px) !important;
   box-sizing: border-box;
   text-align: center !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+
+/* --- 1. KARTU WADAH SPONSOR --- */
+.closing-credits .sponsor-card,
+#isi-undangan .sponsor-card {
+  width: 100%;
+  padding: clamp(24px, 3.5vh, 32px) clamp(16px, 3vw, 28px) clamp(28px, 4vh, 36px) !important;
+  box-sizing: border-box;
   border-radius: 18px;
   background-color: #090806 !important;
   background-image: none !important;
   border: 1px solid rgba(230, 198, 136, 0.14) !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-  transform: none !important;
 }
 
 .closing-credits .sponsor-group,
@@ -1480,7 +1492,7 @@ html.is-opening-locked #isi-undangan {
 
 .closing-credits .sponsor-tier,
 #isi-undangan .sponsor-tier {
-  margin: 0 0 12px !important;
+  margin: 0 0 18px !important;
   font-family: "Inter", "Plus Jakarta Sans", sans-serif !important;
   font-size: 0.7rem !important;
   font-weight: 600 !important;
@@ -1490,23 +1502,14 @@ html.is-opening-locked #isi-undangan {
   color: rgba(248, 223, 170, 0.9) !important;
 }
 
-.closing-credits .sponsor-tier--sub,
-#isi-undangan .sponsor-tier--sub {
-  margin-top: 6px !important;
-  margin-bottom: 12px !important;
-  font-size: 0.7rem !important;
-  letter-spacing: 0.2em !important;
-  color: rgba(230, 198, 136, 0.78) !important;
-}
-
+/* --- 2. HIRARKI LEVEL 1: SPONSOR UTAMA (PERTAMINA PATRA NIAGA) --- */
 .closing-credits .sponsor-grid--main,
 #isi-undangan .sponsor-grid--main {
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 10px !important;
-  margin-bottom: 24px !important;
+  margin-bottom: 36px !important;
 }
 
 .closing-credits .sponsor-logo--main,
@@ -1514,24 +1517,148 @@ html.is-opening-locked #isi-undangan {
   display: block !important;
   width: auto !important;
   height: auto !important;
-  max-width: 240px !important;
-  max-height: 76px !important;
+  max-width: min(310px, 80vw) !important;
+  max-height: 106px !important;
   margin: 0 auto !important;
   object-fit: contain !important;
-  filter: sepia(0.85) saturate(1.85) brightness(0.92) hue-rotate(-8deg) contrast(1.04) !important;
+
+  /* [FILTER WARNA - LEVEL 1] Gading hangat jernih untuk Pertamina Patra Niaga */
+  opacity: 0.98 !important;
+  filter: brightness(0) saturate(100%) invert(96%) sepia(12%) saturate(320%) hue-rotate(355deg) brightness(105%) contrast(98%) !important;
 }
 
-.closing-credits .sponsor-main-name,
-#isi-undangan .sponsor-main-name {
-  margin: 0 !important;
-  font-family: "Cinzel", Georgia, serif !important;
-  font-size: clamp(0.95rem, 1.8vw, 1.15rem) !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.14em !important;
-  text-align: center !important;
-  color: #f6eedc !important;
+/* --- 3. HIRARKI LEVEL 2: GRID 4 LOGO (2X2 MOBILE, 4 KOLOM DESKTOP) --- */
+.closing-credits .sponsor-grid--sub,
+#isi-undangan .sponsor-grid--sub {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 20px 22px !important;
+  align-items: center !important;
+  justify-items: center !important;
+  width: 100% !important;
+  max-width: 640px !important;
+  margin: 0 auto !important;
 }
 
+@media (min-width: 640px) {
+  .closing-credits .sponsor-grid--sub,
+  #isi-undangan .sponsor-grid--sub {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 22px 24px !important;
+  }
+}
+
+.closing-credits .sponsor-item--sub,
+#isi-undangan .sponsor-item--sub {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-height: 82px !important;
+  padding: 4px 6px !important;
+  box-sizing: border-box !important;
+}
+
+.closing-credits .sponsor-logo--sub,
+#isi-undangan .sponsor-logo--sub {
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 48px !important;
+  margin: 0 auto !important;
+  object-fit: contain !important;
+
+  /* [FILTER WARNA - LEVEL 2] Rona gading selaras namun lebih halus dari logo utama */
+  opacity: 0.86 !important;
+  filter: brightness(0) saturate(100%) invert(96%) sepia(12%) saturate(290%) hue-rotate(355deg) brightness(102%) contrast(97%) !important;
+}
+
+/* --- 4. KALIBRASI BOBOT OPTIK PER LOGO (LEVEL 2) --- */
+/* BRI: dibatasi agar bentuk horizontal tebalnya tidak mendominasi */
+.closing-credits .sponsor-logo--sub.is-bri,
+#isi-undangan .sponsor-logo--sub.is-bri {
+  max-width: 106px !important;
+  max-height: 38px !important;
+}
+
+/* ROYAL: disesuaikan proporsi cincin & teks vertikalnya */
+.closing-credits .sponsor-logo--sub.is-royal,
+#isi-undangan .sponsor-logo--sub.is-royal {
+  max-width: 108px !important;
+  max-height: 68px !important;
+}
+
+/* DESLE: diseimbangkan dengan logo horizontal lainnya */
+.closing-credits .sponsor-logo--sub.is-desle,
+#isi-undangan .sponsor-logo--sub.is-desle {
+  max-width: 116px !important;
+  max-height: 40px !important;
+}
+
+/* Varisha: ditinggikan agar sulur tipis & tulisan tetap setara secara optik */
+.closing-credits .sponsor-logo--sub.is-varisha,
+#isi-undangan .sponsor-logo--sub.is-varisha {
+  max-width: 104px !important;
+  max-height: 82px !important;
+}
+
+/* =====================================================================
+   [AKHIR BLOK SPONSOR & KREDIT]
+   ===================================================================== */
+
+
+/* --- GAYA TIPOGRAFI & TAUTAN BLOK KREDIT --- */
+.closing-credits .credits-card .credit-line,
+#isi-undangan .credits-card .credit-line {
+  font-family: "Inter", "Plus Jakarta Sans", sans-serif !important;
+  font-size: 0.78rem !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.03em !important;
+  color: rgba(246, 238, 220, 0.68) !important;
+}
+
+.closing-credits .credits-card .credit-line span,
+#isi-undangan .credits-card .credit-line span {
+  color: rgba(230, 198, 136, 0.78) !important;
+  font-weight: 500 !important;
+}
+
+.closing-credits .credits-card .credit-wa,
+#isi-undangan .credits-card .credit-wa {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  margin: 4px auto 10px !important;
+  padding: 5px 13px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(230, 198, 136, 0.16) !important;
+  background-color: rgba(230, 198, 136, 0.03) !important;
+  font-family: "Inter", "Plus Jakarta Sans", sans-serif !important;
+  font-size: 0.74rem !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.04em !important;
+  text-decoration: none !important;
+  color: rgba(230, 198, 136, 0.72) !important;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease !important;
+}
+
+.closing-credits .credits-card .credit-wa:hover,
+#isi-undangan .credits-card .credit-wa:hover {
+  border-color: rgba(230, 198, 136, 0.34) !important;
+  background-color: rgba(230, 198, 136, 0.07) !important;
+  color: rgba(246, 238, 220, 0.88) !important;
+}
+
+.closing-credits .credits-card .credit-meta,
+#isi-undangan .credits-card .credit-meta {
+  font-family: "Inter", "Plus Jakarta Sans", sans-serif !important;
+  font-size: 0.72rem !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.03em !important;
+  color: rgba(246, 238, 220, 0.62) !important;
+}
 /* =====================================================================
    [AKSES KAMPUS MINIMALIS] IG (KIRI) · SITUS WEB FOKUS (TENGAH) · MAPS (KANAN)
    ===================================================================== */
